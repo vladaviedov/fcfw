@@ -23,9 +23,15 @@ static volatile uint8_t hold_state = 0;
 static uint8_t btn_counter = 0;
 
 int main(void) {
+	// Init IO
 	io_init();
-	meas_setup_default();
 
+	// Init measurement unit
+	meas_reset();
+	meas_set_gate(GS_1S);
+	meas_set_source(SC_CH_A);
+
+	// Init indicators
 	io_pin_write(&pin_io_acq_led, L_HIGH);
 	io_pin_write(&pin_io_hold_led, L_LOW);
 
@@ -76,6 +82,7 @@ int main(void) {
 			}
 
 			meas_capture();
+			// TODO: scale by gate speed
 			uint32_t result = meas_load();
 			ssd1306_render_result(result);
 		}

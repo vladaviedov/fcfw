@@ -2,7 +2,7 @@
  * @file meas.h
  * @author Vladyslav Aviedov <vladaviedov at protonmail dot com>
  * @version 1.0.0
- * @date 2025
+ * @date 2025-2026
  * @license GPLv3.0
  * @brief Frequency counter measurement unit driver.
  */
@@ -25,23 +25,29 @@ typedef enum {
 	GS_8S = 7,
 } gate_speed;
 
+typedef enum {
+	SC_CH_A = 0,
+	SC_CH_B = 1,
+} source_channel;
+
 /**
- * @brief Initialize default measurement setup.
+ * @brief Fully reset measurement unit.
  */
-void meas_setup_default(void);
+void meas_reset(void);
 
 /**
  * @brief Change gate speed.
  *
  * @param[in] gs - New gate speed.
  */
-void meas_setup_gate(gate_speed gs);
+void meas_set_gate(gate_speed gs);
 
 /**
- * @brief Mark corrections as stale. Will require a read cycle before data is
- * available.
+ * @brief Change measurement source.
+ *
+ * @param[in] sc - New channel to select.
  */
-void meas_invalidate(void);
+void meas_set_source(source_channel sc);
 
 /**
  * @brief Sample & hold current counter value.
@@ -52,5 +58,6 @@ void meas_capture(void);
  * @brief Retrieve held data from serializer.
  *
  * @return Stored counter value.
+ * @note This data is not scaled by the gate speed.
  */
-uint32_t meas_load(void);
+uint32_t meas_load_raw(void);
