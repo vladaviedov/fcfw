@@ -2,7 +2,7 @@
  * @file pins.h
  * @author Vladyslav Aviedov <vladaviedov at protonmail dot com>
  * @version 1.0.0
- * @date 2025
+ * @date 2025-2026
  * @license GPLv3.0
  * @brief Frequency counter MCU pinout.
  */
@@ -44,28 +44,30 @@ typedef struct {
 	uint8_t bit;
 } pin;
 
+// Time Reference
+extern const pin pin_ref_div0;
+extern const pin pin_ref_div1;
+extern const pin pin_ref_div2;
+extern const pin pin_ref_reset;
+extern const pin pin_ref_trig;
+
 // IO
-extern const pin pin_io_hold_btn;
-extern const pin pin_io_div_a;
-extern const pin pin_io_div_b;
 extern const pin pin_io_hold_led;
 extern const pin pin_io_acq_led;
+extern const pin pin_io_sel;
+extern const pin pin_io_trig;
 
-// Shift register
+// Serializer
 extern const pin pin_s_data;
 extern const pin pin_s_clk;
 extern const pin pin_s_load;
 
-// Counter
-extern const pin pin_ctr_reset;
-
-// Time reference
-extern const pin pin_ref_reset;
-// extern const pin pin_ref_div0;
-extern const pin pin_ref_div1;
-extern const pin pin_ref_div2;
-extern const pin pin_ref_trig;
-
 // Display
 extern const pin pin_disp_sda;
 extern const pin pin_disp_scl;
+
+// Counter
+extern const pin pin_ctr_reset;
+
+// Channel Gate
+extern const pin pin_cg_ch_sel;
