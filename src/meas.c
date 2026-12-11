@@ -14,8 +14,6 @@
 #include "pins.h"
 #include "util.h"
 
-#define invalidate() fresh = 0
-
 static uint32_t correction = 0;
 static uint8_t fresh = 0;
 
@@ -30,7 +28,7 @@ void meas_reset(void) {
 	io_pin_write(&pin_ctr_reset, L_LOW);
 
 	// Invalidate measurement
-	invalidate();
+	fresh = 0;
 }
 
 void meas_set_gate(gate_speed gs) {
@@ -46,7 +44,7 @@ void meas_set_gate(gate_speed gs) {
 	io_pin_write(&pin_ref_reset, L_LOW);
 
 	// Invalidate measurement
-	invalidate();
+	fresh = 0;
 }
 
 void meas_set_source(source_channel sc) {
@@ -55,7 +53,7 @@ void meas_set_source(source_channel sc) {
 	io_pin_write(&pin_cg_ch_sel, bitget(val, 0));
 
 	// Invalidate measurement
-	invalidate();
+	fresh = 0;
 }
 
 void meas_capture(void) {
