@@ -2,7 +2,7 @@
  * @file io.h
  * @author Vladyslav Aviedov <vladaviedov at protonmail dot com>
  * @version 1.0.0
- * @date 2025
+ * @date 2025-2026
  * @license GPLv3.0
  * @brief External I/O.
  */
@@ -31,11 +31,6 @@ typedef enum {
 } pin_config;
 
 /**
- * @brief Initialize I/O.
- */
-void io_init(void);
-
-/**
  * @brief Set I/O pin mode.
  *
  * @param[in] p - I/O pin.
@@ -58,3 +53,10 @@ logic io_pin_read(const pin *p);
  * @param[in] data - Logic level to write.
  */
 void io_pin_write(const pin *p, logic data);
+
+/**
+ * @brief Enable interrupt on an pin.
+ *
+ * @param[in] p - I/O pin.
+ */
+void io_enable_interrupt(const pin *p);
