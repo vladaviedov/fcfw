@@ -24,6 +24,7 @@ static uint8_t btn_counter = 0;
 
 static void reset_pins(void);
 static void reset_interrupts(void);
+static noreturn void hcf(void);
 
 int main(void) {
 	// Init IO
@@ -39,19 +40,9 @@ int main(void) {
 	io_pin_write(&pin_io_acq_led, L_HIGH);
 	io_pin_write(&pin_io_hold_led, L_HIGH);
 
+	// Try init display
 	if (!ssd1306_init()) {
-		uint8_t flag = 0;
-		while (1) {
-			if (flag) {
-				io_pin_write(&pin_io_acq_led, L_HIGH);
-				io_pin_write(&pin_io_hold_led, L_HIGH);
-			} else {
-				io_pin_write(&pin_io_acq_led, L_LOW);
-				io_pin_write(&pin_io_hold_led, L_LOW);
-			}
-			flag = !flag;
-			delay_ms(100);
-		}
+		hcf();
 	}
 
 	ssd1306_render_result(0);
@@ -135,6 +126,22 @@ static void reset_interrupts(void) {
 	io_enable_interrupt(&pin_ref_trig);
 
 	sei();
+}
+
+static noreturn void hcf(void) {
+	uint8_t flag = 0;
+	while (1) {
+		if (flag) {
+			io_pin_write(&pin_io_acq_led, L_HIGH);
+			io_pin_write(&pin_io_hold_led, L_HIGH);
+		} else {
+			io_pin_write(&pin_io_acq_led, L_LOW);
+			io_pin_write(&pin_io_hold_led, L_LOW);
+		}
+
+		flag = !flag;
+		delay_ms(100);
+	}
 }
 
 ISR(PCINT0_vect) {

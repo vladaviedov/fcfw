@@ -10,6 +10,14 @@
 
 #include <avr/delay.h>
 
+#ifdef __GNUC__
+#define unused __attribute__((unused))
+#define noreturn __attribute__((noreturn))
+#else
+#define unused
+#define noreturn
+#endif
+
 /**
  * @enum logic
  * Digital logic type.
