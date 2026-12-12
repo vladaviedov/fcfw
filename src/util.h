@@ -2,7 +2,7 @@
  * @file util.h
  * @author Vladyslav Aviedov <vladaviedov at protonmail dot com>
  * @version 1.0.0
- * @date 2025
+ * @date 2025-2026
  * @license GPLv3.0
  * @brief Shared utilities.
  */
