@@ -13,8 +13,8 @@
 #include "meas.h"
 #include "pins.h"
 #include "ssd1306.h"
-#include "util.h"
 #include "state.h"
+#include "util.h"
 
 // Interrupt flags
 static volatile uint8_t trig_flag = 0;
