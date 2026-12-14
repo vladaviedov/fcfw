@@ -13,9 +13,11 @@
 #ifdef __GNUC__
 #define unused __attribute__((unused))
 #define noreturn __attribute__((noreturn))
+#define flash __attribute__((progmem))
 #else
 #define unused
 #define noreturn
+#define flash
 #endif
 
 /**

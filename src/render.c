@@ -8,13 +8,14 @@
  */
 #include "render.h"
 
+#include <avr/pgmspace.h>
 #include <string.h>
 
 #include "ssd1306.h"
 #include "state.h"
 #include "util.h"
 
-static const uint8_t font[256][6] = {
+const flash static uint8_t font[256][6] = {
 	// Unprintables (0x00 - 0x20)
 	{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
 	{ 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 },
@@ -207,7 +208,7 @@ static logic render_char(uint8_t *page, uint8_t *curs, uint8_t c) {
 	}
 
 	const uint8_t *visual = font[c];
-	memcpy(page + *curs, visual, 6);
+	memcpy_P(page + *curs, visual, 6);
 
 	*curs += 6;
 	return L_HIGH;
