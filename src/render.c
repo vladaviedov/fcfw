@@ -170,10 +170,10 @@ void render_update(const state *st) {
 	memset(page, 0x00, PAGE_SIZE);
 
 	// Convert frequency reading to ASCII
-	uint8_t freq_data = st->frequency;
+	uint32_t freq_data = st->frequency;
 	uint8_t digits[9] = { 0 };
-	for (uint8_t i = 8; i >= 0; i++) {
-		digits[i] = freq_data % 10 + '0';
+	for (uint8_t i = 0; i < 9; i++) {
+		digits[8 - i] = freq_data % 10 + '0';
 		freq_data /= 10;
 	}
 
