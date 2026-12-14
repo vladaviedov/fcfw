@@ -12,6 +12,7 @@
 #include "io.h"
 #include "meas.h"
 #include "pins.h"
+#include "render.h"
 #include "ssd1306.h"
 #include "state.h"
 #include "util.h"
@@ -55,7 +56,7 @@ int main(void) {
 	if (!ssd1306_init()) {
 		hcf();
 	}
-	ssd1306_render_result(0);
+	render_update(&st);
 
 	// Start device logic
 	while (1) {
@@ -74,8 +75,8 @@ int main(void) {
 
 			meas_capture();
 			uint32_t result = meas_load_raw();
-			uint32_t adjusted = adjust_count(&st, result);
-			ssd1306_render_result(adjusted);
+			st.frequency = adjust_count(&st, result);
+			render_update(&st);
 		}
 	}
 }

@@ -30,10 +30,3 @@ logic ssd1306_init(void);
  *         L_LOW - An error occured.
  */
 logic ssd1306_render_page(const uint8_t data[PAGE_SIZE]);
-
-/**
- * @brief Display numeric data to user.
- *
- * @param[in] data - Counter data.
- */
-void ssd1306_render_result(uint32_t data);
