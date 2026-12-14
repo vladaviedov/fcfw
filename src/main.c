@@ -14,12 +14,7 @@
 #include "pins.h"
 #include "ssd1306.h"
 #include "util.h"
-
-typedef struct {
-	gate_speed gate;
-	source_channel source;
-	logic hold;
-} state;
+#include "state.h"
 
 // Interrupt flags
 static volatile uint8_t trig_flag = 0;
@@ -40,6 +35,7 @@ int main(void) {
 		.gate = GS_1S,
 		.source = SC_CH_A,
 		.hold = L_LOW,
+		.frequency = 0,
 	};
 
 	// Init IO
