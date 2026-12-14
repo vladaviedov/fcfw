@@ -192,6 +192,15 @@ void render_update(const state *st) {
 	}
 }
 
+/**
+ * @brief Render a character.
+ *
+ * @param[in] page - Page buffer.
+ * @param[in,out] curs - Page cursor.
+ * @param[in] c - ASCII character to render.
+ * @return L_HIGH - Success.\n
+ *         L_LOW - Out of space.
+ */
 static logic render_char(uint8_t *page, uint8_t *curs, uint8_t c) {
 	if (*curs + 6 >= PAGE_SIZE) {
 		return L_LOW;
@@ -204,6 +213,14 @@ static logic render_char(uint8_t *page, uint8_t *curs, uint8_t c) {
 	return L_HIGH;
 }
 
+/**
+ * @brief Render a gap in the text.
+ *
+ * @param[in,out] page - Page buffer.
+ * @param[in,out] curs - Page cursor.
+ * @return L_HIGH - Success.\n
+ *         L_LOW - Out of space.
+ */
 static logic render_gap(uint8_t *page, uint8_t *curs) {
 	if (*curs + 2 >= PAGE_SIZE) {
 		return L_LOW;
@@ -215,74 +232,3 @@ static logic render_gap(uint8_t *page, uint8_t *curs) {
 	*curs += 2;
 	return L_HIGH;
 }
-
-/**
- * @brief Render a single digit in 4 columns.
- *
- * @param[out] buf - Pixel buffer.
- * @param[in] num - Number to render.
- */
-// static void render_num(uint8_t *buf, uint8_t num) {
-// 	switch (num) {
-// 	case 0:
-// 		buf[0] = 0xf0 | 0x0f;
-// 		buf[1] = 0x80 | 0x01;
-// 		buf[2] = 0x80 | 0x01;
-// 		buf[3] = 0xf0 | 0x0f;
-// 		break;
-// 	case 1:
-// 		buf[0] = 0x00;
-// 		buf[1] = 0x00;
-// 		buf[2] = 0x00;
-// 		buf[3] = 0xf0 | 0x0f;
-// 		break;
-// 	case 2:
-// 		buf[0] = 0xf0 | 0x01;
-// 		buf[1] = 0x01 | 0x80 | 0x08;
-// 		buf[2] = 0x01 | 0x80 | 0x08;
-// 		buf[3] = 0x0f | 0x80;
-// 		break;
-// 	case 3:
-// 		buf[0] = 0x01 | 0x80 | 0x08;
-// 		buf[1] = 0x01 | 0x80 | 0x08;
-// 		buf[2] = 0x01 | 0x80 | 0x08;
-// 		buf[3] = 0xf0 | 0x0f;
-// 		break;
-// 	case 4:
-// 		buf[0] = 0x0f;
-// 		buf[1] = 0x08;
-// 		buf[2] = 0x08;
-// 		buf[3] = 0xff;
-// 		break;
-// 	case 5:
-// 		buf[0] = 0x0f | 0x80;
-// 		buf[1] = 0x01 | 0x80 | 0x08;
-// 		buf[2] = 0x01 | 0x80 | 0x08;
-// 		buf[3] = 0xf0 | 0x01;
-// 		break;
-// 	case 6:
-// 		buf[0] = 0xf0 | 0x0f;
-// 		buf[1] = 0x01 | 0x80 | 0x08;
-// 		buf[2] = 0x01 | 0x80 | 0x08;
-// 		buf[3] = 0xf0;
-// 		break;
-// 	case 7:
-// 		buf[0] = 0x01;
-// 		buf[1] = 0x01;
-// 		buf[2] = 0x01;
-// 		buf[3] = 0xf0 | 0x0f;
-// 		break;
-// 	case 8:
-// 		buf[0] = 0x0f | 0xf0;
-// 		buf[1] = 0x01 | 0x80 | 0x08;
-// 		buf[2] = 0x01 | 0x80 | 0x08;
-// 		buf[3] = 0x0f | 0xf0;
-// 		break;
-// 	case 9:
-// 		buf[0] = 0x0f;
-// 		buf[1] = 0x01 | 0x80 | 0x08;
-// 		buf[2] = 0x01 | 0x80 | 0x08;
-// 		buf[3] = 0xf0 | 0x0f;
-// 		break;
-// 	}
-// }
